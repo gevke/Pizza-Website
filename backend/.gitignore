@@ -1,0 +1,21 @@
+# Ignore environment variables
+.env
+
+# Node modules (dependencies, not code)
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Optional: ignore coverage reports
+coverage/
+
+# Optional: ignore build output
+build/
+dist/
