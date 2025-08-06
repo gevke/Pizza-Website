@@ -1,19 +1,44 @@
 import React, { useState, useEffect } from 'react';
+import ReviewList from './ReviewList';
+import ReviewForm from './ReviewForm';
 
 const Reviews = () => {
   const [reviews, setReviews] = useState([]);
   const [showModal, setShowModal] = useState(false);
+  const API_URL = process.env.REACT_APP_API_URL;
 
   // Fetch reviews from the backend
   useEffect(() => {
-    fetch('http://localhost:5000/reviews')
+    fetch(`${API_URL}/api/reviews`)
       .then(res => res.json())
       .then(data => setReviews(data));
-  }, []);
+  }, [API_URL]);
 
-  // Submit a new review (to be implemented)
-  const handleAddReview = (reviewData) => {
-    // POST request will go here
+  const handleAddReview = async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const reviewData = {
+      name: form.name.value,
+      rating: Number(form.rating.value),
+      title: form.title.value,
+      text: form.text.value,
+    };
+    try {
+      const res = await fetch(`${API_URL}/api/reviews`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(reviewData),
+      });
+      if (res.ok) {
+        const newReview = await res.json();
+        setReviews((prev) => [...prev, newReview]);
+        setShowModal(false);
+      } else {
+        alert('Failed to add review.');
+      }
+    } catch (err) {
+      alert('Error submitting review.');
+    }
   };
 
   return (
@@ -21,20 +46,19 @@ const Reviews = () => {
       {reviews.length > 0 && (
         <>
           <h2>Reviews</h2>
-          <ul>
-            {reviews.map((review) => (
-              <li key={review._id}>
-                <strong>{review.name}</strong>: {review.text}
-              </li>
-            ))}
-          </ul>
+          <button onClick={() => setShowModal(true)}>Add Review</button>
+          <ReviewList reviews={reviews} />
         </>
       )}
-      <button onClick={() => setShowModal(true)}>Add Review</button>
       {showModal && (
-        <div className="modal">
-          {/* Review form will go here */}
-          <button onClick={() => setShowModal(false)}>Close</button>
+        <div className="modal" style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', background: 'rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
+          <div style={{ background: '#fff', padding: 24, borderRadius: 8, minWidth: 320, position: 'relative' }}>
+            <h3>Add a Review</h3>
+            <ReviewForm
+              onSubmit={handleAddReview}
+              onCancel={() => setShowModal(false)}
+            />
+          </div>
         </div>
       )}
     </div>
