@@ -23,6 +23,7 @@ async function init() {
     await sequelize.authenticate();
     // Don't sync (auto-create table) in prod, but safe for dev
     await Review.sync();
+    console.log('Review table sync complete!');
   }
 }
 

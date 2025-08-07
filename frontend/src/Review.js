@@ -43,10 +43,10 @@ const Reviews = () => {
 
   return (
     <div>
+      <button onClick={() => setShowModal(true)}>Add Review</button>
       {reviews.length > 0 && (
         <>
           <h2>Reviews</h2>
-          <button onClick={() => setShowModal(true)}>Add Review</button>
           <ReviewList reviews={reviews} />
         </>
       )}
