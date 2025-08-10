@@ -1,5 +1,5 @@
 // MongoDB repository for Review using Mongoose
-const Review = require('../../models/review/Review');
+const Review = require('../../models/review/ReviewMongo');
 
 module.exports = {
   async getAllReviews() {

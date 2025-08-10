@@ -1,10 +1,10 @@
 import React from 'react';
-import Reviews from './Review';
+import Reviews from '../components/Review';
 
-import background from "./images/Pizza1.png";
+import background from "../images/Pizza1.png";
 
 const heroSectionStyle = {
-  minHeight: "90vh",
+  minHeight: "100vh",
   width: "100vw",
   backgroundImage: `url(${background})`,
   backgroundSize: "cover",
@@ -15,19 +15,6 @@ const heroSectionStyle = {
   justifyContent: "center",
   color: "white",
   textShadow: "2px 2px 8px #000",
-};
-
-const section2Style = {
-  width: "100vw",
-  background: "#fff",
-  color: "#222",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  padding: "2em 0",
-  fontSize: "1.4em",
-  fontWeight: "bold",
-  boxShadow: "0 2px 8px #0001"
 };
 
 const Home = () => {
@@ -49,13 +36,9 @@ const Home = () => {
           Contact Us
         </button>
       </section>
-      {/* Section 2: White background for description */}
-      <section style={section2Style}>
-        Pizza catering by...
-      </section>
-      {/* Section 3: Reviews (unchanged) */}
-      <section>
-        <Reviews />
+      <section >
+        <h3 style={{ fontSize: "2em", paddingInline: "2em" }}>Our clients share their experience with us:</h3>
+        <Reviews style={{ paddingInline: "2em" }} />
       </section>
     </div>
   );

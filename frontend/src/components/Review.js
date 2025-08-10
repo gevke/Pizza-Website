@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import ReviewList from './ReviewList';
 import ReviewForm from './ReviewForm';
 
-const Reviews = () => {
+const Reviews = (props) => {
   const [reviews, setReviews] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const API_URL = process.env.REACT_APP_API_URL;
@@ -42,11 +42,9 @@ const Reviews = () => {
   };
 
   return (
-    <div>
-      <button onClick={() => setShowModal(true)}>Add Review</button>
+    <div style={{ padding: '2em' }}>
       {reviews.length > 0 && (
         <>
-          <h2>Reviews</h2>
           <ReviewList reviews={reviews} />
         </>
       )}
@@ -61,6 +59,7 @@ const Reviews = () => {
           </div>
         </div>
       )}
+      <button onClick={() => setShowModal(true)}>Add Review</button>
     </div>
   );
 };
