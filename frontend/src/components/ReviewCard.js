@@ -26,6 +26,11 @@ const ReviewCard = ({ review }) => {
         overflow: 'hidden',
       }}
     >
+      <div style={{ width: '100%', display: 'flex', justifyContent: 'center', marginBottom: 4 }}>
+        {[1, 2, 3, 4, 5].map((i) => (
+          <span key={i} style={{ color: i <= (review.rating || 0) ? '#ac6c87' : '#ccc', fontSize: '2em', marginInline: 2 }}>&#9733;</span>
+        ))}
+      </div>
       <div style={{ fontWeight: 'bold', fontSize: '1.2rem', marginBottom: 6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', width: '100%' }}>
         {review.title}
       </div>

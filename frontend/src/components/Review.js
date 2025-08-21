@@ -59,7 +59,22 @@ const Reviews = (props) => {
           </div>
         </div>
       )}
-      <button onClick={() => setShowModal(true)}>Add Review</button>
+      <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2em' }}>
+        <button
+          style={{
+            padding: "1em 2em",
+            fontSize: "1.2em",
+            borderRadius: "8px",
+            border: "none",
+            background: "#ff5722",
+            color: "white",
+            cursor: "pointer",
+          }}
+          onClick={() => setShowModal(true)}
+        >
+          Add Review
+        </button>
+      </div>
     </div>
   );
 };

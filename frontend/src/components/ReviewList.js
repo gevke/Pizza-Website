@@ -43,10 +43,15 @@ const ReviewList = ({ reviews }) => {
           gap: 24,
           padding: '1em 2.5em',
           scrollBehavior: 'smooth',
+          scrollSnapType: 'x mandatory',
+          userSelect: 'none',
+          WebkitUserSelect: 'none'
         }}
       >
         {reviews.map((review) => (
-          <ReviewCard key={review._id || review.id} review={review} />
+          <div key={review._id || review.id} style={{ scrollSnapAlign: 'center', flex: '0 0 auto' }}>
+            <ReviewCard review={review} />
+          </div>
         ))}
       </div>
       <button style={{ ...ARROW_STYLE, right: 0 }} onClick={scrollRight} aria-label="Scroll right">&#8594;</button>
