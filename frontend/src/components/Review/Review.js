@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import ReviewList from './ReviewList';
-import ReviewForm from './ReviewForm';
+import ReviewList from '../ReviewList/ReviewList';
+import ReviewForm from '../RefiewForm/ReviewForm';
+import styles from './Review.module.css';
 
 const Reviews = (props) => {
   const [reviews, setReviews] = useState([]);
@@ -42,15 +43,15 @@ const Reviews = (props) => {
   };
 
   return (
-    <div style={{ padding: '2em' }}>
+    <div className={styles.reviewsRoot}>
       {reviews.length > 0 && (
         <>
           <ReviewList reviews={reviews} />
         </>
       )}
       {showModal && (
-        <div className="modal" style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', background: 'rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-          <div style={{ background: '#fff', padding: 24, borderRadius: 8, minWidth: 320, position: 'relative' }}>
+        <div className={styles.modalOverlay}>
+          <div className={styles.modalContent}>
             <h3>Add a Review</h3>
             <ReviewForm
               onSubmit={handleAddReview}
@@ -59,17 +60,9 @@ const Reviews = (props) => {
           </div>
         </div>
       )}
-      <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2em' }}>
+      <div style={{ display: 'flex', justifyContent: 'center' }}>
         <button
-          style={{
-            padding: "1em 2em",
-            fontSize: "1.2em",
-            borderRadius: "8px",
-            border: "none",
-            background: "#ff5722",
-            color: "white",
-            cursor: "pointer",
-          }}
+          className={styles.addReviewBtn}
           onClick={() => setShowModal(true)}
         >
           Add Review

@@ -1,0 +1,66 @@
+.card {
+  background: #f9f9f9;
+  color: #222;
+  padding-inline: 20px;
+  border-radius: 12px;
+  margin: 8px 0;
+  min-width: 320px;
+  max-width: 320px;
+  min-height: 200px;
+  max-height: 200px;
+  box-shadow: 0 2px 12px #0002;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.stars {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.star {
+  font-size: 2em;
+  margin-inline: 2px;
+}
+
+.starFilled {
+  color: #ac6c87;
+}
+
+.starEmpty {
+  color: #ccc;
+}
+
+.title {
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.text {
+  padding-inline: 4px;
+  font-size: 1rem;
+  margin-bottom: 14px;
+  color: #444;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  height: 60px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #888;
+  width: 100%;
+}

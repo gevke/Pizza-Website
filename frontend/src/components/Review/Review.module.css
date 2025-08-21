@@ -1,0 +1,37 @@
+.reviewsRoot {
+  padding: 2em;
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modalContent {
+  background: #fff;
+  padding: 24px;
+  border-radius: 8px;
+  min-width: 320px;
+  position: relative;
+}
+
+.addReviewBtn {
+  padding: 1em 2em;
+  font-size: 1.2em;
+  border-radius: 8px;
+  border: none;
+  background: #ff5722;
+  color: white;
+  cursor: pointer;
+  margin-top: 2em;
+  display: flex;
+  justify-content: center;
+}

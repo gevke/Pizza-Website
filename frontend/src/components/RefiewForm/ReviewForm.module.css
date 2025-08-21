@@ -1,0 +1,94 @@
+.form {
+  width: 420px;
+  max-width: 90vw;
+  background: #fff;
+  border-radius: 12px;
+  padding: 2em;
+  box-shadow: 0 4px 24px #0002;
+  min-width: 340px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  font-size: 1.1em;
+  box-sizing: border-box;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.label {
+  font-weight: 500;
+  margin-bottom: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.input {
+  width: 100%;
+  padding: 0.7em;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-top: 4px;
+  font-size: 1em;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.textarea {
+  width: 100%;
+  padding: 0.7em;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-top: 4px;
+  font-size: 1em;
+  outline: none;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.buttonRow {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: 16px;
+  gap: 16px;
+}
+
+.buttonCancel {
+  padding: 0.8em 2.2em;
+  border-radius: 8px;
+  border: none;
+  background: #eee;
+  color: #444;
+  font-weight: 600;
+  font-size: 1em;
+  cursor: pointer;
+  box-shadow: 0 2px 6px #0001;
+  transition: background 0.2s;
+}
+
+.buttonCancel:hover {
+  background: #ddd;
+}
+
+.buttonSubmit {
+  padding: 0.8em 2.2em;
+  border-radius: 8px;
+  border: none;
+  background: #ff5722;
+  color: white;
+  font-weight: 600;
+  font-size: 1em;
+  cursor: pointer;
+  box-shadow: 0 2px 6px #0001;
+  transition: background 0.2s;
+}
+
+.buttonSubmit:hover {
+  background: #e64a19;
+}
