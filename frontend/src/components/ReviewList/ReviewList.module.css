@@ -41,7 +41,6 @@
   scroll-snap-type: x mandatory;
   user-select: none;
   -webkit-user-select: none;
-  cursor: grab;
 }
 
 .cardWrapper {

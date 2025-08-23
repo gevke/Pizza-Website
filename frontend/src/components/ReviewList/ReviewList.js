@@ -23,7 +23,7 @@ const ReviewList = ({ reviews }) => {
         onClick={scrollLeft}
         aria-label="Scroll left"
       >
-        &#8592;
+        <svg className={styles.arrowIcon} viewBox="0 0 24 24"><path d="M15.5 19l-7-7 7-7"/></svg>
       </button>
       <div
         ref={scrollRef}
@@ -40,7 +40,7 @@ const ReviewList = ({ reviews }) => {
         onClick={scrollRight}
         aria-label="Scroll right"
       >
-        &#8594;
+        <svg className={styles.arrowIcon} viewBox="0 0 24 24"><path d="M8.5 5l7 7-7 7"/></svg>
       </button>
     </div>
   );

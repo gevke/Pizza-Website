@@ -7,22 +7,11 @@ const ReviewCard = ({ review }) => {
   return (
     <div className={styles.card}>
       <div className={styles.stars}>
-        {[1, 2, 3, 4, 5].map((i) => (
-          <span
-            key={i}
-            className={
-              i <= (review.rating || 0)
-                ? `${styles.star} ${styles.starFilled}`
-                : `${styles.star} ${styles.starEmpty}`
-            }
-          >
-            &#9733;
-          </span>
+        {[1, 2, 3, 4, 5].map(i => (
+          <span key={i} className={(review.rating || 0) ? styles.starFilled : styles.starEmpty}>★</span>
         ))}
       </div>
-      <div className={styles.title}>
-        {review.title}
-      </div>
+
       <div className={styles.text}>
         {truncatedText}
       </div>
