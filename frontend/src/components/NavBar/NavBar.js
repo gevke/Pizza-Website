@@ -1,41 +1,50 @@
-import React from 'react';
-import { NavLink } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import styles from './NavBar.module.css';
 
-const navStyle = {
-  display: 'flex',
-  justifyContent: 'center',
-  alignItems: 'center',
-  background: 'transparent',
-  boxShadow: '0 2px 8px #0002',
-  padding: '0.5em 0',
-  gap: '2em',
-  position: 'sticky',
-  top: 0,
-  zIndex: 100,
+const sections = [
+  { id: 'home', label: 'Home' },
+  { id: 'reviews', label: 'Reviews' },
+  { id: 'menu', label: 'Menu' },
+  { id: 'contact', label: 'Contact Us' },
+];
+
+const NavBar = () => {
+  const [active, setActive] = useState('home');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const offsets = sections.map(({ id }) => {
+        const el = document.getElementById(id);
+        if (!el) return { id, offset: Infinity };
+        const rect = el.getBoundingClientRect();
+        return { id, offset: Math.abs(rect.top - 100) };
+      });
+      const nearest = offsets.reduce((a, b) => (a.offset < b.offset ? a : b));
+      setActive(nearest.id);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <nav className={styles.navBar}>
+      {sections.map(({ id, label }) => (
+        <button
+          key={id}
+          className={active === id ? `${styles.tabButton} ${styles.activeTab}` : styles.tabButton}
+          onClick={() => scrollToSection(id)}
+        >
+          {label}
+        </button>
+      ))}
+    </nav>
+  );
 };
-
-const linkStyle = {
-  color: '#222',
-  textDecoration: 'none',
-  fontWeight: 'bold',
-  fontSize: '1.1em',
-  padding: '0.5em 1em',
-  borderRadius: '6px',
-};
-
-const activeStyle = {
-  background: '#ff5722',
-  color: 'white',
-};
-
-const NavBar = () => (
-  <nav style={navStyle}>
-    <NavLink to="/Home" style={({ isActive }) => isActive ? { ...linkStyle, ...activeStyle } : linkStyle} end>Home</NavLink>
-    <NavLink to="/About" style={({ isActive }) => isActive ? { ...linkStyle, ...activeStyle } : linkStyle}>About Us</NavLink>
-    <NavLink to="/Menu" style={({ isActive }) => isActive ? { ...linkStyle, ...activeStyle } : linkStyle}>Menu</NavLink>
-    <NavLink to="/Contact" style={({ isActive }) => isActive ? { ...linkStyle, ...activeStyle } : linkStyle}>Contact Us</NavLink>
-    <NavLink to="/Gallery" style={({ isActive }) => isActive ? { ...linkStyle, ...activeStyle } : linkStyle}>Gallery</NavLink>
-  </nav>
-);
 
 export default NavBar;

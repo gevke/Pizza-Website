@@ -10,7 +10,6 @@ import Gallery from './screens/Gallery/Gallery';
 function App() {
   return (
     <Router>
-      <NavBar />
       <Routes>
         <Route path="/Home" element={<Home />} />
         <Route path="/About" element={<About />} />
