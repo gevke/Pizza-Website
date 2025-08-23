@@ -1,0 +1,10 @@
+.sectionTitle {
+  font-size: 2em;
+  padding-inline: 2em;
+  margin-top: 2.5em;
+  margin-bottom: 1.2em;
+  color: #ff5722;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 0.5px;
+}
