@@ -1,3 +1,7 @@
+/*
+ * NavBar main container
+ * Styles the fixed top navigation bar, centers it, adds background, shadow, and padding
+ */
 .navBar {
   position: fixed;
   top: 0;
@@ -14,6 +18,10 @@
 }
 
 
+/*
+ * NavBar tab button
+ * Styles each navigation tab button (Home, Reviews, Menu, Contact)
+ */
 .tabButton {
   background: transparent;
   border: none;
@@ -28,6 +36,10 @@
   outline: none;
 }
 
+/*
+ * NavBar tab button hover (not active)
+ * Adds background and shadow on hover for inactive tabs
+ */
 .tabButton:hover:not(.activeTab) {
   background: rgba(255, 87, 34, 0.18);
   color: #fff;
@@ -35,6 +47,10 @@
   transform: translateY(-2px) scale(1.04);
 }
 
+/*
+ * NavBar active tab
+ * Styles the currently selected tab (orange background, shadow, scale)
+ */
 .activeTab {
   background: #ff5722;
   color: #fff;

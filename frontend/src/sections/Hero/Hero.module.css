@@ -1,4 +1,7 @@
-/* Copy styles from Home.module.css for hero section */
+/*
+ * Hero section main container
+ * Styles the full-page hero background, layout, and overlay
+ */
 .heroSection {
   min-height: 100vh;
   width: 100vw;
@@ -17,6 +20,10 @@
   padding-bottom: 4em;
 }
 
+/*
+ * Hero section overlay
+ * Adds a dark overlay above the hero image for contrast
+ */
 .heroSection::before {
   content: "";
   position: absolute;
@@ -25,6 +32,10 @@
   z-index: 0;
 }
 
+/*
+ * Hero section title
+ * Styles the main heading in the hero section
+ */
 .heroTitle {
   font-size: 3.5em;
   margin: 0;
@@ -35,6 +46,10 @@
   animation: fade-in 1.2s;
 }
 
+/*
+ * Hero section subtitle
+ * Styles the subtitle/description below the main hero title
+ */
 .heroSubtitle {
   font-size: 1.6em;
   margin: 1.2em 0 1.8em 0;
@@ -46,6 +61,10 @@
   animation: slide-up 1.2s;
 }
 
+/*
+ * Hero section button
+ * Styles the main hero call-to-action button (Contact Us)
+ */
 .heroButton {
   padding: 1em 2.2em;
   font-size: 1.2em;
@@ -61,16 +80,28 @@
   z-index: 1;
 }
 
+/*
+ * Hero section button hover
+ * Styles the hover state for the hero button
+ */
 .heroButton:hover {
   background: linear-gradient(90deg, #ff5722 0%, #ffb347 100%);
   transform: scale(1.05);
 }
 
+/*
+ * Hero section fade-in animation
+ * Used for animating the hero title
+ */
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(-30px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
+/*
+ * Hero section slide-up animation
+ * Used for animating the hero subtitle
+ */
 @keyframes slide-up {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }

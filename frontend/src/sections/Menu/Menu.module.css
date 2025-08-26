@@ -1,3 +1,7 @@
+/*
+ * Menu section title
+ * Styles the main title for the Menu section (font, color, alignment)
+ */
 .sectionTitle {
   font-size: 2em;
   padding-inline: 2em;

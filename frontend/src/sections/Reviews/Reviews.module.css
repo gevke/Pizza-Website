@@ -1,12 +1,24 @@
+/*
+ * Reviews section main container
+ * Styles the overall reviews section (padding, background)
+ */
 .section {
   padding: 3em 0 2em 0;
   background: #fffaf7;
 }
 
+/*
+ * Reviews section header block
+ * Styles the header area above the reviews carousel (centering, spacing)
+ */
 .headerBlock {
   text-align: center;
   margin-bottom: 1.5em;
 }
+/*
+ * Reviews section title
+ * Styles the main title for the Reviews section
+ */
 .sectionTitle {
   font-size: 2.5em;
   color: #232323;
@@ -14,16 +26,28 @@
   font-weight: bold;
   margin-bottom: 0.2em;
 }
+/*
+ * Reviews section hero text
+ * Styles the orange accent text in the section title
+ */
 .heroText {
   color: #ff5722;
   display: inline-block;
 }
+/*
+ * Reviews section subtitle
+ * Styles the subtitle/description below the section title
+ */
 .subtitle {
   color: #8a8a8a;
   font-size: 1.25em;
   margin-bottom: 0.5em;
 }
 
+/*
+ * Reviews section stats bar
+ * Styles the bar showing average rating and review count
+ */
 .statsBar {
   display: flex;
   justify-content: center;
@@ -32,6 +56,10 @@
   margin-bottom: 2em;
   font-size: 1.1em;
 }
+/*
+ * Reviews section average score
+ * Styles the average score number and stars
+ */
 .avgScore {
   font-weight: bold;
   color: #ff9800;
@@ -39,6 +67,10 @@
   display: flex;
   align-items: center;
 }
+/*
+ * Reviews section star icon
+ * Styles the Unicode star used for average rating
+ */
 .star {
   color: #ffb300;
   font-size: 1.3em;
@@ -57,11 +89,19 @@
   overflow: visible;
   /* Allow cards to hover outside container */
 }
+/*
+ * Reviews section add review button wrapper
+ * Centers the add review button below the carousel
+ */
 .addReviewBtnWrapper {
   display: flex;
   justify-content: center;
   margin-top: 1.5em;
 }
+/*
+ * Reviews section add review button
+ * Styles the button to add a new review (orange, rounded)
+ */
 .addReviewBtn {
   padding: 1em 2.2em;
   font-size: 1.2em;

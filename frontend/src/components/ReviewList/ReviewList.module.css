@@ -1,3 +1,7 @@
+/*
+ * ReviewList carousel container
+ * Styles the main horizontal scroll area for review cards
+ */
 .carouselContainer {
   position: relative;
   width: 100%;
@@ -5,6 +9,10 @@
   margin: auto;
 }
 
+/*
+ * ReviewList arrow button
+ * Styles the left/right navigation arrows for the carousel
+ */
 .arrowBtn {
   background: #fff;
   border: 1px solid #ddd;
@@ -24,14 +32,26 @@
   opacity: 0.85;
 }
 
+/*
+ * ReviewList left arrow
+ * Positions the left arrow button on the left edge
+ */
 .arrowLeft {
   left: 0;
 }
 
+/*
+ * ReviewList right arrow
+ * Positions the right arrow button on the right edge
+ */
 .arrowRight {
   right: 0;
 }
 
+/*
+ * ReviewList scroll area
+ * Styles the flex container for horizontally scrolling review cards
+ */
 .scrollArea {
   display: flex;
   overflow-x: auto;
@@ -43,6 +63,10 @@
   -webkit-user-select: none;
 }
 
+/*
+ * ReviewList card wrapper
+ * Ensures each card snaps to the center and is not flex-shrunk
+ */
 .cardWrapper {
   scroll-snap-align: center;
   flex: 0 0 auto;

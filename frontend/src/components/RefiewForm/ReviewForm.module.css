@@ -1,3 +1,7 @@
+/*
+ * ReviewForm main form container
+ * Styles the modal review form box, layout, padding, background, and size
+ */
 .form {
   width: 420px;
   max-width: 90vw;
@@ -14,12 +18,20 @@
   box-sizing: border-box;
 }
 
+/*
+ * ReviewForm form group
+ * Styles the container for each label/input pair (vertical stacking, gap)
+ */
 .formGroup {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
+/*
+ * ReviewForm label
+ * Styles the label for each input or textarea
+ */
 .label {
   font-weight: 500;
   margin-bottom: 2px;
@@ -28,6 +40,10 @@
   gap: 4px;
 }
 
+/*
+ * ReviewForm input
+ * Styles all input fields (name, rating, title)
+ */
 .input {
   width: 100%;
   padding: 0.7em;
@@ -39,6 +55,10 @@
   box-sizing: border-box;
 }
 
+/*
+ * ReviewForm textarea
+ * Styles the main review text area
+ */
 .textarea {
   width: 100%;
   padding: 0.7em;
@@ -51,6 +71,10 @@
   resize: vertical;
 }
 
+/*
+ * ReviewForm button row
+ * Styles the row holding Cancel/Submit buttons
+ */
 .buttonRow {
   display: flex;
   flex-direction: row;
@@ -59,6 +83,10 @@
   gap: 16px;
 }
 
+/*
+ * ReviewForm cancel button
+ * Styles the Cancel button (gray background, rounded)
+ */
 .buttonCancel {
   padding: 0.8em 2.2em;
   border-radius: 8px;
@@ -72,10 +100,18 @@
   transition: background 0.2s;
 }
 
+/*
+ * ReviewForm cancel button hover
+ * Slightly darkens the Cancel button on hover
+ */
 .buttonCancel:hover {
   background: #ddd;
 }
 
+/*
+ * ReviewForm submit button
+ * Styles the Submit button (orange background, rounded)
+ */
 .buttonSubmit {
   padding: 0.8em 2.2em;
   border-radius: 8px;
